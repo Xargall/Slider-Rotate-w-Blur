@@ -1,0 +1,82 @@
+* {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  height: 100vh;
+}
+
+.slider_r {
+  height: 300px;
+  display: flex;
+}
+
+.slider_r_element {
+  width: 200px;
+  height: 80%;
+  /* https://smoothshadows.com/#djEsMSwzLDAuMDgsMjQsMzIsMCwjMDMwNzEyLCNmM2Y0ZjYsI2ZmZmZmZiwy */
+  box-shadow:
+    0px 4px 3px rgba(3, 7, 18, 0.03),
+    0px 14px 11px rgba(3, 7, 18, 0.05),
+    0px 32px 24px rgba(3, 7, 18, 0.08);
+
+  transform: perspective(250px) rotateY(20deg) translateX(-20px);
+
+  transform-origin: 50% 50%;
+
+  transition: all 250ms ease-in-out;
+  animation: B 250ms linear forwards;
+}
+
+.slider_r_element img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slider_r_element:hover {
+  z-index: 2;
+
+  background-color: aquamarine;
+  transform: perspective(250px) rotateY(0deg) translateX(0px) scaleX(1.5)
+    scaleY(1.2);
+  animation: N 250ms linear;
+}
+
+.slider_r_element:hover ~ .slider_r_element {
+  background-color: brown;
+  transform: perspective(250px) rotateY(-20deg) translateX(20px);
+  animation: B 250ms linear forwards;
+}
+
+@keyframes B {
+  100% {
+    -webkit-filter: blur(8px);
+    filter: blur(8px);
+  }
+}
+
+@keyframes N {
+  0% {
+    -webkit-filter: blur(0px);
+    filter: blur(0px);
+  }
+  100% {
+    -webkit-filter: blur(0px);
+    filter: blur(0px);
+  }
+}
+
+/* Blur Effekt im Slider Bereich wird mithilfe von Keyframes realisiert. 
+Beim Hover auf ein Element wird der Blur Effekt entzogen, sodass das ild klar erscheint. 
+Wird auf das nächste Bild gehovert, so kommt der Blur Effekt wider auf das ursprüngliche Bild, 
+und das nächste wird klar dargestellt.
+Die Animationen B und N sorgen dafür, dass der Blur Effekt sanft ein- und ausgeblendet wird. 
+Definiert wird der Keyframe immer für den Bereich, der angewendet wird.
+In diesem Fall betrifft es nur die 2 Hover Kategorien, .slider_r_element:hover und  .slider_r_element:hover ~ .slider_r_element.
+Wird es global geschrieben, also in den .slider_r_element, so erfolgt mittels keyframes keine Änderung.*/
